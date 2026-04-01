@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T PAVILIONS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="index.html" style="text-decoration: none; color: inherit;">T PAVILIONS</a></h1>
+            </div>
+            <div class="nav-menu">
+                <div class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Productos</a>
+                    <div class="dropdown-menu">
+                        <a href="remeras.html" class="dropdown-item">Remeras</a>
+                        <a href="hoodies.html" class="dropdown-item">Hoodies</a>
+                        <a href="pantalones.html" class="dropdown-item">Pantalones</a>
+                        <a href="accesorios.html" class="dropdown-item">Accesorios</a>
+                        <a href="todos.html" class="dropdown-item">Todos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-cta">
+                <div class="cart-icon-container">
+                    <a href="carrito.html" class="cart-btn">
+                        <span class="cart-text">Carrito</span>
+                        <span class="cart-counter" id="cartCounter">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN DE BIENVENIDA -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="welcome-content">
+                <h1 class="welcome-title">T PAVILIONS</h1>
+                <p class="welcome-subtitle">Estilo minimalista para tu día a día</p>
+            </div>
+        </div>
+        <!-- LOGO HERO DENTRO DEL WELCOME -->
+        <div class="logo-hero-wrapper" id="logoHeroWrapper">
+            <div class="logo-hero" id="logoHero">
+                <img src="LOGO/LOGO 2026.png" alt="T PAVILIONS Logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        <!-- SLIDER PRODUCTOS 1 -->
+        <section class="products-section" id="productos">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <h2>Nuevos Ingresos</h2>
+                    <a href="todos.html" class="ver-todo-btn">Ver Todo</a>
+                </div>
+                <div class="slider-container">
+                    <button class="slider-arrow prev" onclick="moveSlider('slider1', -1)">←</button>
+                    <div class="products-slider" id="slider1">
+                        <!-- Los productos se cargarán dinámicamente aquí -->
+                    </div>
+                    <button class="slider-arrow next" onclick="moveSlider('slider1', 1)">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER DINÁMICO -->
+        <section class="banner-secondary">
+            <div class="banner-carousel" id="bannerCarousel">
+                <div class="carousel-container" id="carouselContainer">
+                    <!-- Los banners se cargarán dinámicamente aquí -->
+                    <div class="carousel-slide active" id="dynamicBannerSlide">
+                        <div class="banner-placeholder">
+                            <h2>Cargando banners...</h2>
+                            <p>Configura tus banners en el panel de administración</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flechas de navegación -->
+                <button class="carousel-arrow prev" onclick="bannerManager.changeBanner(-1)">&lt;</button>
+                <button class="carousel-arrow next" onclick="bannerManager.changeBanner(1)">&gt;</button>
+                
+                <!-- Línea de progreso -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDER PRODUCTOS 2 -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <h2>Colección Temporada</h2>
+                    <a href="todos.html" class="ver-todo-btn">Ver Todo</a>
+                </div>
+                <div class="slider-container">
+                    <button class="slider-arrow prev" onclick="moveSlider('slider2', -1)">←</button>
+                    <div class="products-slider" id="slider2">
+                        <!-- Los productos se cargarán dinámicamente aquí -->
+                    </div>
+                    <button class="slider-arrow next" onclick="moveSlider('slider2', 1)">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER FINAL + FOOTER -->
+        <section class="banner-footer">
+            <div class="banner-footer-image">
+                <img src="fotos banner/banner 1.jpg" alt="Banner Final">
+                <div class="banner-footer-overlay">
+                    <div class="banner-footer-content">
+                        <p>DESDE EL MINUTO 0</p>
+                        <div class="footer-info">
+                            <div class="footer-contact">
+                                <h3>Contacto</h3>
+                                <a href="https://wa.me/5491127641124" target="_blank" class="whatsapp-link">
+                                    WhatsApp: +54 9 112764-1124
+                                </a>
+                            </div>
+                            <div class="footer-social">
+                                <h3>Redes</h3>
+                                <a href="https://instagram.com/the.pavilions32" target="_blank">Instagram</a>
+                                <a href="https://youtube.com/@THEPAVILIONS32" target="_blank">YouTube</a>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Logo Hero Animation
+        let logoHero = document.getElementById('logoHero');
+        let navbar = document.getElementById('navbar');
+        let isScrolled = false;
+
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            const welcomeSection = document.querySelector('.welcome-section');
+            const welcomeTop = welcomeSection.offsetTop;
+            const welcomeHeight = welcomeSection.offsetHeight;
+            const welcomeBottom = welcomeTop + welcomeHeight;
+            
+            // Solo animar dentro del welcome section
+            if (scrollY >= welcomeTop && scrollY <= welcomeBottom) {
+                const progress = (scrollY - welcomeTop) / welcomeHeight;
+                const scale = 1 - (progress * 0.8);
+                const opacity = 1 - (progress * 0.7);
+                const topPosition = 59 - (progress * 39); // De 59% a 20%
+                
+                // Logo se achica DENTRO del welcome (se mueve con el scroll)
+                logoHero.style.position = 'absolute';
+                logoHero.style.top = `${topPosition}%`;
+                logoHero.style.left = '50%';
+                logoHero.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                logoHero.style.width = '80vw';
+                logoHero.style.height = '80vh';
+                logoHero.style.opacity = opacity;
+                logoHero.style.display = 'flex';
+                
+                // Asegurar que el logo esté DENTRO del welcome
+                welcomeSection.appendChild(logoHero);
+                
+                isScrolled = true;
+            } else if (scrollY > welcomeBottom) {
+                // Después del welcome - todo desaparece
+                logoHero.style.display = 'none';
+                isScrolled = false;
+            } else {
+                // Antes del welcome - logo gigante
+                logoHero.style.position = 'absolute';
+                logoHero.style.top = '50%';
+                logoHero.style.left = '50%';
+                logoHero.style.transform = 'translate(-50%, -50%) scale(1)';
+                logoHero.style.width = '80vw';
+                logoHero.style.height = '80vh';
+                logoHero.style.opacity = '1';
+                logoHero.style.display = 'flex';
+                
+                // Asegurar que el logo esté DENTRO del welcome
+                welcomeSection.appendChild(logoHero);
+                
+                isScrolled = false;
+            }
+        });
+
+        // Animaciones al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Forzar logo grande al cargar
+            logoHero.style.cssText = `
+                position: absolute !important;
+                top: 59% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                width: 80vw !important;
+                height: 80vh !important;
+                background: #ffffff !important;
+                z-index: 998 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            `;
+            
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+    
+    <script>
+        // Modificar openProduct para que funcione con productos dinámicos
+        function openProduct(productId) {
+            const products = JSON.parse(localStorage.getItem('pavilions_products') || '[]');
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                window.location.href = `producto.html?id=${productId}`;
+            }
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            // Llamar a las funciones correctas que muestran solo 3 productos
+            renderSlider1();
+            renderSlider2();
+        });
+    </script>
+
+    <style>
+        /* ESTILOS ADICIONALES */
+        .main-content {
+            margin-top: 0;
+        }
+
+        .welcome-section {
+            padding: 40px 0;
+            text-align: center;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.8;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #000000;
+            border: 2px solid #000000;
+        }
+
+        .btn-secondary:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-section {
+                padding: 100px 0 60px;
+            }
+            
+            .welcome-section h2 {
+                font-size: 32px;
+            }
+            
+            .welcome-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 200px;
+            }
+        }
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .primary-img {
+            opacity: 1;
+        }
+
+        .secondary-img {
+            opacity: 0;
+        }
+
+        .product-card:hover .primary-img {
+            opacity: 0;
+        }
+
+        .product-card:hover .secondary-img {
+            opacity: 1;
+        }
+    </style>
+</body>
+</html>
